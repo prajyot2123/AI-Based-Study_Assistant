@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: ai-study-assistant-rag
+    env: python
+    region: oregon
+    plan: standard
+    buildCommand: |
+      pip install --upgrade pip setuptools wheel
+      pip install -r requirements.txt
+    startCommand: "cd microservice && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GROQ_API_KEY
+        scope: secret
+      - key: FRONTEND_URL
+        value: https://your-frontend.netlify.app
+      - key: ENVIRONMENT
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: VECTOR_DIR
+        value: /var/vector-store
+    disk:
+      name: vector-store
+      mountPath: /var/vector-store
+      sizeGB: 10

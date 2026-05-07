@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  background: #faf9f7;
+  --bg-cream: #faf9f7;
+  --bg-light: #f5f3f0;
+  --bg-surface: #eae7e0;
+  --text-dark: #3d3d38;
+  --text-muted: #7a7774;
+  --accent-orange: #d4774f;
+  --accent-warm: #d4d0c8;
+  --tone-ink: #3d3d38;
+  
+  /* Cursor tracking variables */
+  --cursor-x: 0;
+  --cursor-y: 0;
+  --cursor-lag-x: 0;
+  --cursor-lag-y: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #faf9f7 0%, #f5f3f0 100%);
+  color: var(--text-dark);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Fraunces', serif;
+}
+
+.mesh-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(circle at 80% 20%, rgba(212, 119, 79, 0.04), transparent 40%),
+    radial-gradient(circle at 20% 80%, rgba(212, 119, 79, 0.03), transparent 35%);
+  animation: none;
+  opacity: 0.5;
+}
+
+.orb {
+  display: none;
+}
+
+.orb-cyan {
+  display: none;
+}
+
+.orb-amber {
+  display: none;
+}
+
+/* Premium ambient cursor effect with smooth lag/inertia */
+.cursor-spotlight {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 10;
+  background: radial-gradient(
+    circle at 50% 50%, 
+    rgba(212, 119, 79, 0.08), 
+    rgba(212, 119, 79, 0.02) 30%, 
+    rgba(212, 119, 79, 0) 100%
+  );
+  transform: translate3d(calc(var(--cursor-lag-x, 50vw) - 250px), calc(var(--cursor-lag-y, 50vh) - 250px), 0);
+  filter: blur(24px);
+  opacity: 0.8;
+  mix-blend-mode: lighten;
+}
+
+/* Reduce cursor intensity in non-hero sections */
+.cursor-spotlight.reduce {
+  opacity: 0.5;
+  width: 400px;
+  height: 400px;
+  transform: translate3d(calc(var(--cursor-lag-x, 50vw) - 200px), calc(var(--cursor-lag-y, 50vh) - 200px), 0);
+}
+
+.landing-depth::before {
+  display: none;
+}
+
+/* Smooth scroll animation utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-14px) translateX(8px);
+  }
+}
+
+@keyframes gridDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(36px, 36px, 0);
+  }
+}
+
+/* Smooth scroll reveal utility */
+@layer components {
+  .scroll-reveal {
+    @apply opacity-0 translate-y-6;
+  }
+  
+  .scroll-reveal-in {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+}
+
+/* Smooth text color for dark theme text on light background */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-slate-950;
+  }
+  
+  p {
+    @apply text-slate-700;
+  }
+  
+  button {
+    @apply transition-all duration-200 ease-out;
+  }
+}
